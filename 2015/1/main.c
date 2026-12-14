@@ -6,14 +6,21 @@ int main(void) {
         printf("Unable to open input.txt!");
         return 0;
     } else {
-        int count = 0;
+        int floor_count = 0;
+        int position = 1;
+        int first_basement_pos = -1; // value before entering basement
         int ch = fgetc(input_file);
         while (ch != EOF) {
-            if (ch == '(') count++;
-            else if (ch == ')') count--;
+            if (ch == '(') floor_count++;
+            else if (ch == ')') floor_count--;
+            if (floor_count == -1 && first_basement_pos == -1) {
+                first_basement_pos = position;
+            }
+            position++;
             ch = fgetc(input_file);
         }
-        printf("The instructions take Santa to floor %d", count);
+        printf("The instructions take Santa to floor %d\n", floor_count);
+        printf("Santa enters the basement first on floor %d\n", first_basement_pos);
         fclose(input_file);
         return 1;
     }
